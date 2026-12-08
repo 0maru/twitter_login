@@ -95,6 +95,8 @@ To use this plugin, add `twitter_login` as a [dependency in your pubspec.yaml fi
 
 ### Example
 
+This example uses the `material_ui` package for its login button.
+
 ```dart
 import 'package:material_ui/material_ui.dart';
 import 'package:twitter_login/twitter_login.dart';

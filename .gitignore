@@ -9,6 +9,7 @@
 pubspec.lock
 
 Podfile
+!/example/*/Podfile
 Podfile.lock
 Pods/
 .symlinks/
