@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:twitter_login/twitter_login.dart';
 
 void main() {
@@ -40,10 +40,10 @@ class _MyAppState extends State<MyApp> {
               Center(
                 child: TextButton(
                   child: const Text('use Twitter API v1.1'),
-                  style: ButtonStyle(
-                    foregroundColor: MaterialStateProperty.all<Color>(Colors.white),
-                    backgroundColor: MaterialStateProperty.all<Color>(Colors.blueAccent),
-                    minimumSize: MaterialStateProperty.all<Size>(const Size(160, 48)),
+                  style: TextButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    backgroundColor: Colors.blueAccent,
+                    minimumSize: const Size(160, 48),
                   ),
                   onPressed: () async {
                     await login();
@@ -54,10 +54,10 @@ class _MyAppState extends State<MyApp> {
               Center(
                 child: TextButton(
                   child: const Text('use Twitter API v2.0'),
-                  style: ButtonStyle(
-                    foregroundColor: MaterialStateProperty.all<Color>(Colors.white),
-                    backgroundColor: MaterialStateProperty.all<Color>(Colors.blueAccent),
-                    minimumSize: MaterialStateProperty.all<Size>(const Size(160, 48)),
+                  style: TextButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    backgroundColor: Colors.blueAccent,
+                    minimumSize: const Size(160, 48),
                   ),
                   onPressed: () async {
                     await loginV2();

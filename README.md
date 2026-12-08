@@ -6,10 +6,9 @@ Flutter Twitter Login Plugin
 
 # Requirements
 
-- Dart sdk: ">=2.12.0-0 <3.0.0"
-- flutter: ">=1.25.0-8.1.pre"
-- Android: minSdkVersion 17 and add support for androidx
-- iOS: --ios-language swift, Xcode version >= 11
+- Flutter 3.44 or later with Dart 3.12 or later in the 3.x series
+- Android API 24 or later, with AndroidX, compile SDK 36 or later, and Java 17
+- iOS 13 or later and macOS 10.15 or later with Flutter 3.44. The example targets iOS 15 and macOS 12 with Flutter 3.50.
 
 ## Twitter Configuration
 
@@ -97,7 +96,7 @@ To use this plugin, add `twitter_login` as a [dependency in your pubspec.yaml fi
 ### Example
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:twitter_login/twitter_login.dart';
 
 void main() {
@@ -118,7 +117,7 @@ class _MyAppState extends State<MyApp> {
           title: const Text('Twitter Login App'),
         ),
         body: Center(
-          child: FlatButton(
+          child: TextButton(
             child: Text('Login With Twitter'),
             onPressed: () async {
               final twitterLogin = TwitterLogin(
@@ -131,7 +130,7 @@ class _MyAppState extends State<MyApp> {
                 // iOS is a URLScheme
                 redirectURI: 'example://',
               );
-              final authResult = twitterLogin.login();
+              final authResult = await twitterLogin.login();
               switch (authResult.status) {
                 case TwitterLoginStatus.loggedIn:
                   // success
@@ -140,6 +139,7 @@ class _MyAppState extends State<MyApp> {
                   // cancel
                   break;
                 case TwitterLoginStatus.error:
+                case null:
                   // error
                   break;
               }
