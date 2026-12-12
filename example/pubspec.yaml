@@ -3,11 +3,13 @@ description: Demonstrates how to use the twitter_login plugin.
 publish_to: 'none'
 
 environment:
-  sdk: '>=2.14.0 <4.0.0'
+  sdk: ^3.12.0
+  flutter: '>=3.44.0'
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.2.0
   twitter_login:
     path: ../
 

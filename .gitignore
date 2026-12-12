@@ -9,6 +9,7 @@
 pubspec.lock
 
 Podfile
+!/example/*/Podfile
 Podfile.lock
 Pods/
 .symlinks/
@@ -25,6 +26,7 @@ xcuserdata/
 local.properties
 keystore.properties
 .gradle/
+.kotlin/
 gradlew
 gradlew.bat
 gradle-wrapper.jar

@@ -153,3 +153,9 @@
 # 4.4.2
 
 * Change VoidCallback to void Function()
+
+## Unreleased
+
+* Update `http` to ^1.6.0 and `crypto` to ^3.0.8.
+* Require Flutter 3.44 and Dart 3.12 or later and migrate Android builds to the Flutter Gradle plugins and Java 17.
+* Update AndroidX Browser to 1.10.0. The minimum deployment targets are Android API 24, iOS 13 and macOS 10.15.

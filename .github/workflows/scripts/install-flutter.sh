@@ -1,10 +1,6 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-BRANCH=$1
-
-cd $HOME
-git clone https://github.com/flutter/flutter.git --depth 1 -b $BRANCH _flutter
-echo "$HOME/_flutter/bin" >> $GITHUB_PATH
-echo "$HOME/.pub-cache/bin" >> $GITHUB_PATH
-echo "$HOME/_flutter/.pub-cache/bin" >> $GITHUB_PATH
-echo "$HOME/_flutter/bin/cache/dart-sdk/bin" >> $GITHUB_PATH
+version="${1:-$(awk '$1 == "flutter" { print $2 }' .tool-versions)}"
+git clone --depth 1 --branch "${version%-stable}" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"

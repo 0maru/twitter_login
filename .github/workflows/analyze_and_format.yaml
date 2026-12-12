@@ -1,4 +1,4 @@
-name: Analyze & Format
+name: Flutter compatibility
 
 on:
   push:
@@ -7,16 +7,33 @@ on:
       - "**.md"
 
 jobs:
-  analyze:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            flutter: '3.44.0'
+          - os: macos-latest
+            flutter: ''
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v3
-        with:
-          fetch-depth: 0
-      - name: "Install Flutter"
-        run: ./.github/workflows/scripts/install-flutter.sh stable
-      - name: "Pub Get"
-        run: flutter pub get
-      - name: "Dart Analyze"
-        run: dart analyze . --fatal-infos
+      - uses: actions/checkout@v7
+      - name: Install Flutter
+        env:
+          FLUTTER_VERSION: ${{ matrix.flutter }}
+        run: ./.github/workflows/scripts/install-flutter.sh "$FLUTTER_VERSION"
+      - run: flutter pub get
+      - run: dart analyze . --fatal-infos
+      - run: flutter test --no-pub
+      - run: flutter test --no-pub
+        working-directory: example
+      - if: runner.os == 'Linux'
+        run: flutter build apk --debug --no-pub
+        working-directory: example
+      - if: runner.os == 'macOS'
+        run: |
+          flutter build ios --simulator --debug --no-pub
+          flutter build macos --debug --no-pub
+        working-directory: example
